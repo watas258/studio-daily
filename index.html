@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>平安下班工作室每日數據</title>
+<meta name="description" content="平安下班工作室自己用的小程式，每天早上讀一次自己 YouTube 頻道的數字。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="building"><div class="windows" id="w" aria-hidden="true"></div></div>
+<main>
+<h1>平安下班工作室每日數據</h1>
+<p class="lead">這是我們自己用的小程式。每天早上，它會去 YouTube 看一次「平安下班工作室」頻道的數字，寫成一頁筆記。</p>
+
+<h2>它會做什麼</h2>
+<p>讀訂閱數、總觀看數和每天的變化，還有最近公開的影片表現得怎麼樣：多少人看、看多久、按讚、分享、帶來幾個訂閱。資料存在我們自己的硬碟，再請 AI（Claude）幫忙寫觀察，用來決定下一支片怎麼做。</p>
+
+<h2>它不會做什麼</h2>
+<p>它只有讀取權限，不能上傳、修改或刪除影片，也不會回留言。</p>
+
+<h2>誰可以用</h2>
+<p>只有頻道主人自己。這裡沒有會員，也沒有開放給別人登入。</p>
+
+<p>程式用 YouTube 官方的資料服務（YouTube API Services）讀取。讀了什麼、放在哪裡、會交給誰，都寫在<a href="privacy.html">隱私權政策</a>。</p>
+
+<div lang="en">
+<h2>In English</h2>
+<p>This is a private tool used only by the owner of the YouTube channel 平安下班工作室. Once a day it reads the channel’s own statistics through YouTube API Services, with read-only access, and uses an AI service (Claude) to write a short daily note. It is not offered to other users. See the <a href="privacy.html#en">privacy policy</a>.</p>
+</div>
+
+<p class="bye">好了，可以關掉這一頁。</p>
+</main>
+<footer>
+<p>平安下班工作室・<a href="https://www.youtube.com/@pinganxiaban">YouTube 頻道</a>・<a href="privacy.html">隱私權政策</a></p>
+<p>聯絡：<a href="mailto:pinganxiaban.studio@gmail.com">pinganxiaban.studio@gmail.com</a></p>
+</footer>
+<script>
+// 一棟樓的窗：打開頁面後一盞一盞關燈，大家下班
+const w = document.getElementById("w"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+for (let i = 0; i < 90; i++) {
+  const e = document.createElement("i");
+  if ((i * 7 + (i % 5) * 3) % 11 < 5) e.className = "on";
+  w.append(e);
+}
+if (!calm) [...w.querySelectorAll(".on")].sort(() => Math.random() - .5)
+  .forEach((e, n) => setTimeout(() => e.classList.add("off"), 1200 + n * 260));
+</script>
+</body>
+</html>
